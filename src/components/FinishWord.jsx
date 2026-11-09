@@ -192,7 +192,7 @@ export function FinishWordGameView({ gameState, myId, socket, connected, onFeedb
   const progress = Math.min(100, Math.max(0, remaining / total * 100));
   const prefix = gameState.requiredPrefix || "";
   const choosing = gameState.awaitingStartingLetterChoice;
-  const status = !connected ? "Reconnecting to the arena…" : gameState.pausedAt ? "Game paused while a player reconnects." : me?.isAlive === false ? "You're out. Watch the remaining word warriors." : choosing ? isMyTurn ? "Choose a starting letter. Your choice will be locked." : `${playerName(activePlayer)} is choosing a starting letter.` : isMyTurn ? "Type the remaining letters. Your starting letters are locked." : `${playerName(activePlayer)} is finding a word.`;
+  const status = !connected ? "Reconnecting to the arena…" : gameState.pausedAt ? "Game paused while a player reconnects." : me?.isAlive === false ? "You're out. Watch the remaining word warriors." : choosing ? isMyTurn ? "Choose a starting letter. Your choice will be locked." : `${playerName(activePlayer)} is choosing a starting letter.` : isMyTurn ? prefix.length >= 2 ? `Your starting letters are locked. If ${prefix.toUpperCase()} is a word, submit it as it is, or add more letters.` : "Type the remaining letters. Your starting letters are locked." : `${playerName(activePlayer)} is finding a word.`;
   const history = (gameState.history || []).filter((entry) => entry.word && entry.accepted !== false).slice(-5);
 
   if (gameState.status === "ENDED") return <FinishWordResults gameState={gameState} myId={myId} connected={connected} onRematch={onRematch} />;
@@ -216,7 +216,7 @@ export function FinishWordGameView({ gameState, myId, socket, connected, onFeedb
             <input id="finish-word-input" ref={inputRef} aria-label="Your word" aria-invalid={Boolean(error)} aria-describedby={`finish-word-prefix-help${error ? " finish-word-input-error" : ""}`} value={isMyTurn ? suffix : ""} onChange={(event) => changeWord(event.target.value)} onPaste={pasteWord} onKeyDown={(event) => { if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault(); }} disabled={!canPlay || pending} placeholder={choosing ? "Choose a letter first" : isMyTurn ? "" : "Waiting for your turn"} maxLength={64 - prefix.length} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" />
             <button type="submit" disabled={!canPlay || pending || word.length < 2} aria-label="Submit word">{pending ? "…" : <span aria-hidden="true">→</span>}</button>
           </div>
-          <span id="finish-word-prefix-help" className="finish-word-prefix-help">{prefix ? `Your word starts with ${prefix.toUpperCase()}. These letters are locked. Type the remaining letters.` : "Choose your opening letter before typing."}</span>
+          <span id="finish-word-prefix-help" className="finish-word-prefix-help">{prefix ? prefix.length >= 2 ? `Your word starts with ${prefix.toUpperCase()}. These letters are locked. If ${prefix.toUpperCase()} is already a word, press Enter to submit it, or type more letters.` : `Your word starts with ${prefix.toUpperCase()}. These letters are locked. Type the remaining letters.` : "Choose your opening letter before typing."}</span>
           <p className="finish-word-turn-status" role="status">{status}</p>{error && <p id="finish-word-input-error" className="finish-word-error" role="alert">{error}</p>}
         </form>
         <p className="finish-word-input-hint">2+ letters · English words · no repeats</p>

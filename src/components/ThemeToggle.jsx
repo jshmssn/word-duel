@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { playTone } from "../audio.js";
 
 const STORAGE_KEY = "gamifyluv:theme";
@@ -22,9 +23,51 @@ export default function ThemeToggle() {
   }, [theme]);
 
   const dark = theme === "dark";
-  const toggle = () => {
+
+  const toggle = (event) => {
+    const next = dark ? "light" : "dark";
     playTone(dark ? 660 : 440, "sine", 0.07, 0.05);
-    setTheme(dark ? "light" : "dark");
+
+    const root = document.documentElement;
+    const button = event.currentTarget;
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius =
+      Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      ) + 10;
+
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+    root.style.setProperty("--theme-r", `${radius}px`);
+
+    const commit = () => {
+      root.dataset.theme = next;
+      root.style.colorScheme = next;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        /* Storage is optional. */
+      }
+      setTheme(next);
+    };
+
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (reduceMotion || typeof document.startViewTransition !== "function") {
+      commit();
+      return;
+    }
+
+    try {
+      const transition = document.startViewTransition(() => {
+        flushSync(commit);
+      });
+      transition.finished.catch(() => {});
+    } catch {
+      commit();
+    }
   };
 
   return (

@@ -3578,3 +3578,35 @@ body::after {
 .invite-octopus {
   position: relative;
 }
+
+/* ─── Circular theme reveal from the toggle ─────────────────────────────── */
+::view-transition-old(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-circle-reveal var(--theme-reveal-duration, 1.05s) cubic-bezier(0.22, 0.8, 0.25, 1) both;
+  mix-blend-mode: normal;
+  will-change: clip-path;
+}
+
+::view-transition-group(root) {
+  animation: none !important;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

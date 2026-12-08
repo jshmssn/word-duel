@@ -4,10 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>GamifyLuv</title>
-    <meta name="theme-color" content="#090e1c" />
+    <meta name="theme-color" content="#E0F2FE" />
     <meta name="description" content="Play together on GamifyLuv. Challenge your friends in Word Duel, practice against a bot, or test your color memory in Color Card." />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("gamifyluv:theme");
+        var preferredTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = preferredTheme;
+        document.documentElement.style.colorScheme = preferredTheme;
+      } catch (error) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

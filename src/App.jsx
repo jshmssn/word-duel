@@ -11,6 +11,7 @@ import { readRoomSession, saveRoomSession, clearRoomSession } from "./roomSessio
 import ModalOverlay from "./components/ModalOverlay.jsx";
 import { ColorCardGameView, ColorCardResultsView } from "./components/ColorCard.jsx";
 import { FINISH_WORD_CHARACTERS, FinishWordCharacter, FinishWordCharacterPicker, FinishWordGameView } from "./components/FinishWord.jsx";
+import { CloudSticker, OctopusSticker, ShellSticker, StarfishSticker, StickerParade, TappableSticker, TurtleSticker, WaveDivider } from "./components/Stickers.jsx";
 import {
   IconSword,
   IconShield,
@@ -204,6 +205,9 @@ function LobbyScreen({ onCreated, onJoined, connected, gameMode, onModeChange, o
     <div className="screen lobby-screen">
       <div className="lobby-layout">
         <section className="hero-panel">
+          <TappableSticker className="hero-turtle" label="Tap the sea turtle sticker" sound="turtle"><TurtleSticker /></TappableSticker>
+          <CloudSticker className="hero-cloud" />
+          <TappableSticker className="hero-starfish" label="Tap the starfish sticker" sound="starfish"><StarfishSticker /></TappableSticker>
           <div className="hero-eyebrow"><span className="eyebrow-line" /> GAMIFYLUV · PLAY TOGETHER <span className="eyebrow-spark">✦</span></div>
           <div className="mode-discovery" aria-label="Explore game modes">
             <button type="button" className={gameMode === "word-duel" ? "selected" : ""} aria-pressed={gameMode === "word-duel"} onClick={() => onModeChange("word-duel")}><IconSword size={20} color="currentColor" /><span><strong>Word Duel</strong><small>Ask. Deduce. Outspell.</small></span></button>
@@ -227,6 +231,7 @@ function LobbyScreen({ onCreated, onJoined, connected, gameMode, onModeChange, o
           </div>
         </section>
         <section className="lobby-entry">
+          <ShellSticker className="entry-shell" />
           <div className="entry-top"><span className="eyebrow"><IconSword size={16} color="currentColor" /> YOUR NEXT CHALLENGE</span><span className="entry-orbit">✳</span></div>
           <h2>Enter the <span>arena.</span></h2>
           <p className="entry-desc">Choose a name, pick a game, and invite your friends.</p>
@@ -245,13 +250,15 @@ function LobbyScreen({ onCreated, onJoined, connected, gameMode, onModeChange, o
             </div>}
             {tab === "join" && <label className="field-group enter-from-right" htmlFor="room-join-code"><span className="field-label">8-CHARACTER ROOM CODE</span><input id="room-join-code" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go" className="fun-input code-input-fun" value={joinCode} onChange={(e) => { setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "")); setError(""); }} onKeyDown={(e) => e.key === "Enter" && handleJoin()} placeholder="ENTER CODE" maxLength={8} /></label>}
             {error && <div className="error-bubble" role="alert"><IconWarning size={16} color="currentColor" /> {error}</div>}
-            {!connected && !error && <div className="connection-notice" role="status">Connecting to game server…</div>}
+            {!connected && !error && <div className="connection-notice" role="status"><TurtleSticker className="connection-turtle" /> Connecting to game server…</div>}
             {tab === "create" ? <div className="create-actions"><button className="btn-fun btn-fun-yellow" onClick={handleCreate} disabled={loading || !connected}><span className="btn-icon-row"><IconLightning size={19} color="currentColor" /> {loading ? "Opening arena…" : gameMode === "word-duel" ? "Create a duel" : gameMode === "finish-word" ? "Create Finish the Word room" : "Create Color Card room"} <span className="action-arrow">↗</span></span></button>{gameMode === "word-duel" && <button className="btn-fun btn-fun-ghost" onClick={handleCreateBotRoom} disabled={loading || !connected}><span className="btn-icon-row"><IconTarget size={19} color="currentColor" /> Practice vs bot (2 players) <span className="action-arrow">→</span></span></button>}</div> : <button className="btn-fun btn-fun-yellow" onClick={handleJoin} disabled={loading || !connected}><span className="btn-icon-row"><IconRocket size={18} color="currentColor" /> {loading ? "Finding room…" : "Join room"} <span className="action-arrow">↗</span></span></button>}
           </div>
           <div className="entry-bottom"><span className="entry-star">✦</span><div><strong>{isColorCard ? "A LITTLE MEMORY. A LOT OF COLOR." : "THINK QUICK. SPELL FASTER."}</strong><p>{isColorCard ? "No sign-up required. Invite friends and compare your colors." : "No sign-up required. Invite a friend or face a bot."}</p></div></div>
+          <TappableSticker className="entry-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker>
         </section>
       </div>
-      <div className="lobby-howto" key={gameMode}><div className="mini-section-name">{isColorCard ? "COLOR CARD" : "WORD DUEL"}: THE PATH TO VICTORY <span> / 3 EASY STEPS</span></div><StepsPreview gameMode={gameMode} /></div>
+      <StickerParade />
+      <div className="lobby-howto" key={gameMode}><WaveDivider /><div className="mini-section-name">{isColorCard ? "COLOR CARD" : "WORD DUEL"}: THE PATH TO VICTORY <span> / 3 EASY STEPS</span></div><StepsPreview gameMode={gameMode} /></div>
     </div>
   );
 }
@@ -411,6 +418,7 @@ function WaitingScreen({
         <div className="waiting-grid">
           <div className="waiting-main">
             <button className="room-code-box" onClick={copyCode} type="button" aria-label={`Copy room code ${code}`}>
+              <TurtleSticker className="waiting-turtle" />
               <span className="room-code-eyebrow"><IconKey size={17} color="currentColor" /> YOUR INVITE CODE</span>
               <span className="room-code-chars">{code}</span>
               <span className="copy-hint">{copied ? <><IconCheck size={15} color="currentColor" /> Copied to clipboard!</> : <><IconCopy size={15} color="currentColor" /> Click to copy & share <span>↗</span></>}</span>
@@ -425,7 +433,7 @@ function WaitingScreen({
                 </div>; })}
               </div>
               <ProgressBar value={players.filter(isPlayerReady).length} max={Math.max(2, players.length)} label="Players ready" color="mint" />
-              {hasTwoPlayers ? <button type="button" className={`btn-ready-fun ${imReady ? "is-ready" : "not-ready"}`} aria-pressed={imReady} disabled={!connected || (isFinishWord && (!myPlayer?.characterId || pending !== null))} onClick={handleReady}><IconShield size={21} color="currentColor" /> {pending === "ready" ? "Updating…" : imReady ? "You're ready — tap to cancel" : "I'm ready to battle"} <span className="action-arrow" aria-hidden="true">↗</span></button> : <div className="invite-nudge"><span className="pulse-dot" /> Invite someone to join your room.</div>}
+              {hasTwoPlayers ? <button type="button" className={`btn-ready-fun ${imReady ? "is-ready" : "not-ready"}`} aria-pressed={imReady} disabled={!connected || (isFinishWord && (!myPlayer?.characterId || pending !== null))} onClick={handleReady}><IconShield size={21} color="currentColor" /> {pending === "ready" ? "Updating…" : imReady ? "You're ready — tap to cancel" : "I'm ready to battle"} <span className="action-arrow" aria-hidden="true">↗</span></button> : <div className="invite-nudge"><TappableSticker className="invite-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker><span className="pulse-dot" /> Invite someone to join your room.</div>}
               {hasTwoPlayers && !allReady && countdown === null && <div className="ready-caption" role="status">{isFinishWord && !myPlayer?.characterId ? "Choose a character, then ready up." : "All joined players must hit ready to start. At least two players are required."}</div>}
               {error && <p className="finish-word-error" role="alert">{error}</p>}
             </div>
@@ -438,7 +446,7 @@ function WaitingScreen({
               {isFinishWord ? <div className="room-settings-overview"><div><span>TURN TIMER</span><strong>15 seconds</strong></div><div><span>STARTING LIVES</span><strong>3 hearts per player</strong></div><div><span>WORD CHAIN</span><strong>Start with the last letter</strong></div><div><span>HARD MODE</span><strong>60% two letters after 10 words</strong></div><div><span>WIN CONDITION</span><strong>Last player standing</strong></div><small>Every word can be used once. Only a timeout costs a life. Invalid word? Try again while time remains.</small></div> : isColorCard ? <div className="room-settings-overview"><div><span>MEMORIZE</span><strong>5 seconds per card</strong></div>{isCreator ? <ColorCardSettings duration={colorDuration} count={colorCardCount} onDurationChange={onColorDurationChange} onCountChange={onColorCardCountChange} /> : <><div><span>TIME TO ANSWER EACH CARD</span><strong>{colorDuration === 60 ? "1 minute" : `${colorDuration} seconds`}</strong></div><div><span>NUMBER OF COLOR CARDS</span><strong>{colorCardCount}</strong></div></>}<div><span>SCORING</span><strong>Highest average accuracy wins</strong></div></div> : isCreator ? <div className="room-settings-grid"><label className="setting-field"><span className="field-label">TURN TIMER</span><select className="fun-input timer-select" value={turnDuration} onChange={handleTimerChange}><option value={0}>Unlimited</option><option value={30}>30 seconds</option><option value={45}>45 seconds</option><option value={60}>60 seconds</option></select></label><label className="setting-field"><span className="field-label">MATCH FORMAT</span><select className="fun-input timer-select" value={roundLimit} onChange={handleRoundLimitChange}><option value={1}>Single round</option><option value={3}>Best of 3</option><option value={5}>Best of 5</option></select></label></div> : <div className="room-settings-overview"><div><span>TURN TIMER</span><strong>{turnDuration ? `${turnDuration} seconds` : "Unlimited"}</strong></div><div><span>MATCH FORMAT</span><strong>{roundLimit === 1 ? "Single round" : `Best of ${roundLimit}`}</strong></div><small>The room creator controls these settings.</small></div>}
               <div className="settings-note"><IconShield size={15} color="currentColor" /> Fair play is the only rule that matters.</div>
             </div>
-            <div className="waiting-log-section"><SectionHeading kicker="WHAT'S HAPPENING" title="Live activity" /><GameLogPanel log={gameLogs} className="waiting-room-log" emptyContent={<div className="log-row info"><span className="log-icon"><IconHourglass size={15} color="currentColor" /></span> Activity will show up here.</div>} /></div>
+            <div className="waiting-log-section"><SectionHeading kicker="WHAT'S HAPPENING" title="Live activity" /><GameLogPanel log={gameLogs} className="waiting-room-log" emptyContent={<div className="log-row info"><span className="log-icon"><IconHourglass size={15} color="currentColor" /></span><TappableSticker className="log-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker> Activity will show up here.</div>} /></div>
           </aside>
         </div>
       </div>
@@ -754,6 +762,7 @@ function GameScreen({
   return (
     <div className="screen game-screen">
       <div className="game-layout">
+        <TappableSticker className="game-turtle" label="Tap the sea turtle sticker" sound="turtle"><TurtleSticker /></TappableSticker>
         <div className="page-intro game-intro"><div><span className="eyebrow"><IconSword size={16} color="currentColor" /> HEAD-TO-HEAD WORD BATTLE</span><h1>The <span>duel is on.</span></h1></div><div className="match-chip"><span className="pulse-dot" /> ROUND {gameState.roundNumber || 1} {gameState.roundLimit > 1 ? `/ ${gameState.roundLimit}` : ""}</div></div>
         <div className="turn-banner-fun">
           <div className="category-tag"><span className="category-symbol"><IconDice size={18} color="currentColor" /></span><div><small>YOUR CATEGORY</small><strong>{category}</strong></div></div>
@@ -1055,7 +1064,7 @@ function GameScreen({
           </div>
           <aside className="game-sidebar workspace-panel" id="workspace-activity" aria-labelledby="workspace-tab-activity">
             <div className="intel-panel"><div className="side-kicker">MATCH INTELLIGENCE <span>✦</span></div><h3>Every clue counts.</h3><p>Find the letters and build your own guess in the workbench.</p><div className="intel-stats"><div><strong>{confirmedLetters.length}</strong><small>LETTERS FOUND</small></div><div><strong>{Object.keys(askedLetters).length}</strong><small>LETTERS ASKED</small></div><div><strong>{opponentLetterCount}</strong><small>WORD LENGTH</small></div></div><ProgressBar value={confirmedLetters.length} max={opponentLetterCount} color="mint" label="Discovery progress" /></div>
-            <div className="feed-panel"><SectionHeading kicker="THE MATCH SO FAR" title="Live activity" right={<IconChat size={17} color="var(--muted)" />} /><GameLogPanel log={gameLogs} emptyContent={<div className="log-row info"><span className="log-icon"><IconHourglass size={14} color="currentColor" /></span>{isMyTurn ? "Your move. Ask or guess!" : `${currentPlayer?.username} goes first.`}</div>} /></div>
+            <div className="feed-panel"><SectionHeading kicker="THE MATCH SO FAR" title="Live activity" right={<IconChat size={17} color="var(--muted)" />} /><GameLogPanel log={gameLogs} emptyContent={<div className="log-row info"><span className="log-icon"><IconHourglass size={14} color="currentColor" /></span><TappableSticker className="log-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker>{isMyTurn ? "Your move. Ask or guess!" : `${currentPlayer?.username} goes first.`}</div>} /></div>
             <div className="tip-panel"><span className="tip-icon"><IconBulb size={18} color="currentColor" /></span><div><strong>PRO TIP</strong><p>Known letters reveal what exists, <em>not where it goes.</em> Rearrange the tiles to test your theory.</p></div></div>
           </aside>
         </div>
@@ -1166,6 +1175,9 @@ function GameOverScreen({ result, myId, onRematch, onQuit, leaving }) {
       <div
         className={`gameover-card ${isWinner ? "win-card" : "lose-card"}`}
       >
+        {isWinner
+          ? <TappableSticker className="gameover-turtle" label="Tap the sea turtle sticker" sound="turtle"><TurtleSticker /></TappableSticker>
+          : <TappableSticker className="gameover-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker>}
         <div className="gameover-icon">
           {isWinner ? (
             <IconTrophy size={80} color="#FFE135" />
@@ -1181,6 +1193,7 @@ function GameOverScreen({ result, myId, onRematch, onQuit, leaving }) {
         </div>
 
         <div
+          className="gameover-subtitle"
           style={{
             fontFamily: "var(--font-display)",
             color: "var(--muted)",
@@ -1263,7 +1276,7 @@ function GameOverScreen({ result, myId, onRematch, onQuit, leaving }) {
           </button>
         </div>
       </div>
-
+      <WaveDivider />
     </div>
   );
 }

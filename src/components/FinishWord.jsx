@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import useFinishWord from "../hooks/useFinishWord.js";
 import useVisualViewport from "../hooks/useVisualViewport.js";
 import { SectionHeading } from "./Experience.jsx";
+import { TappableSticker, TurtleSticker } from "./Stickers.jsx";
 import "./FinishWord.css";
 
 export const FINISH_WORD_CHARACTERS = Object.freeze([
@@ -177,6 +178,7 @@ function FinishWordResults({ gameState, myId, connected, onRematch }) {
   const won = winner?.id === myId;
   return <div className="screen finish-word-results">
     <span className="eyebrow">FINISH THE WORD · FINAL WORD</span><h1>{won ? "You had the " : "The last "}<span>{won ? "last word." : "word warrior."}</span></h1>
+    <TappableSticker className="results-turtle" label="Tap the sea turtle sticker" sound="turtle"><TurtleSticker /></TappableSticker>
     <section className="finish-word-winner"><span className="finish-word-winner-crown" aria-hidden="true">♛</span><FinishWordCharacter characterId={winner?.characterId} /><h2>{winner ? playerName(winner) : gameState.endReason === "dictionary_exhausted" ? "Dictionary complete" : gameState.winnerName || "Match ended"}{won ? " (you)" : ""}</h2><p>{winner ? "Last player standing" : gameState.endReason === "dictionary_exhausted" ? "Every playable dictionary word has been used. Start a new match to play again." : "There are no active players remaining."}</p><FinishWordHearts lives={winner?.lives || 0} /></section>
     <p className="finish-word-final-chain">{gameState.usedWords?.length || 0} unique words · {gameState.hardMode ? "Mixed difficulty reached" : "One-letter chain"}</p>
     <ul className="finish-word-final-players" aria-label="Final player lives">{[...gameState.players].sort((first, second) => (second.lives || 0) - (first.lives || 0)).map((player) => <li key={player.id}><span>{playerName(player)}{player.id === myId ? " (you)" : ""}</span><FinishWordHearts lives={player.lives} /></li>)}</ul>
@@ -208,7 +210,7 @@ export function FinishWordGameView({ gameState, myId, socket, connected, onFeedb
           <strong data-testid="required-prefix">{choosing ? isMyTurn ? (gameState.startingLetterChoices || []).map((letter) => <button type="button" key={letter} className="finish-word-letter-choice" aria-label={`Start with ${letter.toUpperCase()}`} disabled={!canChooseLetter || choosingLetter} onClick={() => chooseStartingLetter(letter)}>{letter.toUpperCase()}</button>) : <span>?</span> : prefix.toUpperCase().split("").map((letter, index) => <span key={index}>{letter}</span>)}</strong>
           <p>{choosing ? isMyTurn ? "Pick one letter. It cannot be changed after selection." : `${playerName(activePlayer)} chooses the opening letter.` : gameState.lastWord ? <>Last word: <b>{gameState.lastWord.toUpperCase()}</b></> : "A new chain starts here."}</p>
         </div>
-        <div className="finish-word-chain" aria-label="Recent accepted words"><span>THE CHAIN SO FAR</span>{history.length ? <ol>{history.map((entry, index) => <li key={`${entry.turnId || index}:${entry.word}`}>{entry.word}<span aria-hidden="true">→</span></li>)}</ol> : <p>Make the first move.</p>}</div>
+        <div className="finish-word-chain" aria-label="Recent accepted words"><span>THE CHAIN SO FAR</span>{history.length ? <ol>{history.map((entry, index) => <li key={`${entry.turnId || index}:${entry.word}`}>{entry.word}<span aria-hidden="true">→</span></li>)}</ol> : <p>Make the first move. <TurtleSticker className="chain-turtle" /></p>}</div>
         <form className="finish-word-entry" onSubmit={submit}>
           <label htmlFor="finish-word-input">{isMyTurn ? "Your word" : "Watch the live word above the active player"}</label>
           <div className={`finish-word-input-row ${error ? "invalid" : ""}`}>

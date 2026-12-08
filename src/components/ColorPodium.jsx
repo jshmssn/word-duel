@@ -1,4 +1,5 @@
 import { IconTrophy } from "../icons/Icons.jsx";
+import { OctopusSticker, TappableSticker } from "./Stickers.jsx";
 import { podiumPlayers } from "../logic/colorCard.js";
 
 export default function ColorPodium({ result, myId }) {
@@ -7,7 +8,7 @@ export default function ColorPodium({ result, myId }) {
   const players = podiumPlayers(match ? result.standings || [] : result.entries || [], scoreKey);
   if (!players.length) return null;
   return <section className="color-podium" aria-label={match ? "Match podium" : "Card podium"}>
-    <div className="color-podium-heading"><span className="eyebrow">{match ? "THE FINAL THREE" : `CARD ${result.roundNumber} · TOP THREE`}</span><h2>{match ? "Your color champions." : "A shade above the rest."}</h2><p>{match ? "Highest average accuracy across this match." : "The closest matches for this card."}</p></div>
+    <div className="color-podium-heading"><TappableSticker className="color-result-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker><span className="eyebrow">{match ? "THE FINAL THREE" : `CARD ${result.roundNumber} · TOP THREE`}</span><h2>{match ? "Your color champions." : "A shade above the rest."}</h2><p>{match ? "Highest average accuracy across this match." : "The closest matches for this card."}</p></div>
     <ol className={`color-podium-grid podium-count-${players.length}`}>
       {players.map((player, index) => {
         const place = ["1st", "2nd", "3rd"][player.podiumRank - 1];

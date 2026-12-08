@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import ModalOverlay from "./ModalOverlay.jsx";
 import RoomPauseModal from "./RoomPauseModal.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import useVisualViewport from "../hooks/useVisualViewport.js";
+import { OceanAmbient, OctopusSticker, TappableSticker, TurtleSticker } from "./Stickers.jsx";
 import {
   IconSword, IconLightning, IconChat, IconShield, IconTarget,
   IconLetters, IconCheck, IconX, IconClock,
@@ -38,6 +40,7 @@ export function ExperienceShell({ children, screen, code, gameMode, connected, a
     <div className={`app-shell ${inGame ? "in-game" : ""} mode-${activeMode || "home"}`} style={inGame && viewport ? { "--game-height": `${viewport.height}px`, "--game-top": `${viewport.offsetTop}px` } : undefined}>
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
+      <OceanAmbient />
       <header className="site-header">
         <div className="site-header-inner">
           <Brand compact gameMode={activeMode} />
@@ -46,6 +49,7 @@ export function ExperienceShell({ children, screen, code, gameMode, connected, a
             <span className={`connection-pill ${connected ? "online" : "offline"}`} role="status">
               <span className="connection-dot" />{connected ? "LIVE SERVER" : "RECONNECTING"}
             </span>
+            <ThemeToggle />
             <button
               className={`nav-action sound-toggle ${audioEnabled ? "sound-active" : ""}`}
               onClick={onAudioToggle}
@@ -64,7 +68,7 @@ export function ExperienceShell({ children, screen, code, gameMode, connected, a
       <button className="help-launcher howto-link" onClick={onShowRules} type="button"><span aria-hidden="true">?</span> How to play</button>
       {(screen === "game" || screen === "gameover") && (roomPause || restoring) && <RoomPauseModal players={players} myId={myId} pause={roomPause} restoring={restoring} connected={connected} onReconnect={onReconnect} onVote={onKickVote} onQuit={onQuit} leaving={leaving} />}
       <footer className="site-footer">
-        <span>{title} <span className="footer-cross">✦</span> THINK. PLAY. CONNECT.</span>
+        <span><TappableSticker className="footer-sticker" label="Tap the sea turtle sticker" sound="turtle"><TurtleSticker /></TappableSticker> {title} <span className="footer-cross">✦</span> THINK. PLAY. CONNECT.</span>
         <span>PLAY TOGETHER, ANYWHERE</span>
       </footer>
       <Toast toasts={toasts} onDismiss={onDismissToast} mobileBottom={inGame && gameMode === "finish-word"} />
@@ -114,6 +118,7 @@ export function RulesDialog({ onClose, gameMode = "word-duel" }) {
   return (
     <ModalOverlay className="rules-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="rules-dialog" role="dialog" aria-modal="true" aria-labelledby="rules-heading">
+        <TappableSticker className="rules-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker>
         <div className="rules-top"><span className="eyebrow"><IconLightning size={14} color="currentColor" /> {isFinishWord ? "FINISH THE WORD" : isColorCard ? "COLOR CARD" : "WORD DUEL"} · HOW TO PLAY</span><button className="close-circle" onClick={onClose} aria-label="Close instructions"><IconX size={17} color="currentColor" /></button></div>
         <h2 id="rules-heading">{isFinishWord ? <>Last letter. Next word.<br /><span>Stay in the chain.</span></> : isColorCard ? <>One target. Your color.<br /><span>Closest match wins.</span></> : <>Secret words. Sharp minds.<br /><span>Crack the code first.</span></>}</h2>
         <div className="rules-steps">

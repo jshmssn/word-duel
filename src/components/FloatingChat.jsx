@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconChat, IconX, IconSend } from "../icons/Icons.jsx";
+import { OctopusSticker, TappableSticker } from "./Stickers.jsx";
 import useVisualViewport from "../hooks/useVisualViewport.js";
 import { SFX } from "../audio.js";
 
@@ -91,10 +92,13 @@ export default function FloatingChat({ messages, onSend, myId, isOpen, onToggle,
           </div>
           <div className="chat-messages" ref={messagesRef}>
             {messages.length === 0 && (
-              <div className="chat-system-msg icon-msg">
-                <IconChat size={13} color="currentColor" />
-                No messages yet. Say hi!
-              </div>
+              <>
+                <TappableSticker className="chat-octopus" label="Tap the octopus sticker" sound="octopus"><OctopusSticker /></TappableSticker>
+                <div className="chat-system-msg icon-msg">
+                  <IconChat size={13} color="currentColor" />
+                  No messages yet. Say hi!
+                </div>
+              </>
             )}
             {messages.map((msg) =>
               msg.system ? (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import ModalOverlay from "./ModalOverlay.jsx";
+import { BubbleLoader } from "./Stickers.jsx";
 
 export default function RoomPauseModal({ players, myId, pause, restoring, connected, onReconnect, onVote, onQuit, leaving }) {
   const [now, setNow] = useState(Date.now);
@@ -41,6 +42,7 @@ export default function RoomPauseModal({ players, myId, pause, restoring, connec
       }
     }}>
       <span className="pulse-dot" />
+      <BubbleLoader compact />
       <h2 id="room-pause-title">{restoring ? "Restoring your room…" : "Room paused"}</h2>
       <p>{pause?.message || "Reconnecting you to your seat and syncing the game."}</p>
       <ul className="room-connection-list" aria-label="Player connections">

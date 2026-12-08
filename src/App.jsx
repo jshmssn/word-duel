@@ -203,17 +203,23 @@ function LobbyScreen({ onCreated, onJoined, connected, gameMode, onModeChange, o
 
   return (
     <div className="screen lobby-screen">
+      <div className="mode-toolbar">
+        <div className="mode-toolbar-head">
+          <span className="eyebrow"><IconSword size={16} color="currentColor" /> PICK YOUR GAME</span>
+          <span className="mode-toolbar-note">2–8 players · no downloads · play in your browser</span>
+        </div>
+        <div className="mode-discovery" aria-label="Explore game modes">
+          <button type="button" className={gameMode === "word-duel" ? "selected" : ""} aria-pressed={gameMode === "word-duel"} onClick={() => onModeChange("word-duel")}><IconSword size={20} color="currentColor" /><span><strong>Word Duel</strong><small>Ask. Deduce. Outspell.</small></span></button>
+          <button type="button" className={isColorCard ? "selected" : ""} aria-pressed={isColorCard} onClick={() => onModeChange("color-card")}><span className="color-mode-icon" aria-hidden="true" /><span><strong>Color Card</strong><small>Remember. Mix. Match.</small></span></button>
+          <button type="button" className={isFinishWord ? "selected" : ""} aria-pressed={isFinishWord} onClick={() => onModeChange("finish-word")}><IconLetters size={20} color="currentColor" /><span><strong>Finish the Word</strong><small>Link. Survive. Win.</small></span></button>
+        </div>
+      </div>
       <div className="lobby-layout">
         <section className="hero-panel">
           <TappableSticker className="hero-turtle" label="Tap the sea turtle sticker" sound="turtle"><TurtleSticker /></TappableSticker>
           <CloudSticker className="hero-cloud" />
           <TappableSticker className="hero-starfish" label="Tap the starfish sticker" sound="starfish"><StarfishSticker /></TappableSticker>
           <div className="hero-eyebrow"><span className="eyebrow-line" /> GAMIFYLUV · PLAY TOGETHER <span className="eyebrow-spark">✦</span></div>
-          <div className="mode-discovery" aria-label="Explore game modes">
-            <button type="button" className={gameMode === "word-duel" ? "selected" : ""} aria-pressed={gameMode === "word-duel"} onClick={() => onModeChange("word-duel")}><IconSword size={20} color="currentColor" /><span><strong>Word Duel</strong><small>Ask. Deduce. Outspell.</small></span></button>
-            <button type="button" className={isColorCard ? "selected" : ""} aria-pressed={isColorCard} onClick={() => onModeChange("color-card")}><span className="color-mode-icon" aria-hidden="true" /><span><strong>Color Card</strong><small>Remember. Mix. Match.</small></span></button>
-            <button type="button" className={isFinishWord ? "selected" : ""} aria-pressed={isFinishWord} onClick={() => onModeChange("finish-word")}><IconLetters size={20} color="currentColor" /><span><strong>Finish the Word</strong><small>Link. Survive. Win.</small></span></button>
-          </div>
           <h1 className="hero-headline">YOUR PEOPLE.<br /><span>YOUR PLAYGROUND.</span></h1>
           <p className="platform-description">Crack secret words in <strong>Word Duel</strong>, test your memory in <strong>Color Card</strong>, or outlast your friends in <strong>Finish the Word</strong>. Pick your next challenge.</p>
           <div key={gameMode} className="mode-hero-copy">

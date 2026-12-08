@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import ModalOverlay from "./ModalOverlay.jsx";
 import RoomPauseModal from "./RoomPauseModal.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
+import AmbientSoundPill from "./AmbientSoundPill.jsx";
 import useVisualViewport from "../hooks/useVisualViewport.js";
 import { OceanAmbient, OctopusSticker, TappableSticker, TurtleSticker } from "./Stickers.jsx";
 import {
@@ -50,17 +51,18 @@ export function ExperienceShell({ children, screen, code, gameMode, connected, a
               <span className="connection-dot" />{connected ? "LIVE SERVER" : "RECONNECTING"}
             </span>
             <ThemeToggle />
+            <AmbientSoundPill />
             <button
               className={`nav-action sound-toggle ${audioEnabled ? "sound-active" : ""}`}
               onClick={onAudioToggle}
               type="button"
-              aria-label={`Turn sound ${audioEnabled ? "off" : "on"}`}
+              aria-label={`Turn game effects ${audioEnabled ? "off" : "on"}`}
               aria-pressed={audioEnabled}
-              title={audioEnabled ? "Mute game sounds" : "Enable game sounds"}
+              title={audioEnabled ? "Mute game effects" : "Enable game effects"}
             >
-              <span aria-hidden="true">{audioEnabled ? "♫" : "♪"}</span> <span>Sound {audioEnabled ? "on" : "off"}</span>
+              <span aria-hidden="true">{audioEnabled ? "♫" : "♪"}</span> <span>SFX {audioEnabled ? "on" : "off"}</span>
             </button>
-            {code && screen !== "lobby" && <button className="nav-action quit-room" onClick={onQuit} disabled={leaving} type="button"><IconX size={15} color="currentColor" /><span>{leaving ? "Quitting…" : "Quit room"}</span></button>}
+            {code && screen !== "lobby" && <button className="nav-action quit-room" onClick={onQuit} disabled={leaving} type="button" aria-label={leaving ? "Quitting" : "Quit room"}><IconX size={15} color="currentColor" /><span>{leaving ? "Quitting…" : "Quit room"}</span></button>}
           </nav>
         </div>
       </header>

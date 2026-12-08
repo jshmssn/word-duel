@@ -4078,27 +4078,46 @@ body::after {
   }
 }
 
-/* On phone-sized lobby/waiting/results screens, the help pill sits in the
-   flow above the footer instead of floating over primary actions. In-game it
-   stays a compact fixed icon so it remains reachable without leaving the board. */
+/* Keep the help control floating bottom-left again. Tablets keep the text
+   pill; phones collapse to the compact icon so it stays out of the way. In-game
+   it is always the compact floating icon. */
 @media (max-width: 900px) {
   .app-shell:not(.in-game) .help-launcher.howto-link {
-    position: static;
-    width: auto;
+    position: fixed;
+    left: max(16px, env(safe-area-inset-left, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    width: 46px;
     height: 46px;
-    min-height: 44px;
-    padding: 0 15px;
-    margin: 18px auto 0;
-    align-self: center;
+    min-height: 46px;
+    padding: 0;
+    margin: 0;
+    align-self: auto;
     justify-content: center;
-    gap: 8px;
-    font-size: 12px;
+    gap: 0;
+    font-size: 0;
   }
 
   .app-shell:not(.in-game) .help-launcher.howto-link > span {
-    width: 23px;
-    height: 23px;
-    font-size: 15px;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell:not(.in-game) .help-launcher.howto-link {
+    width: 46px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+
+  .app-shell:not(.in-game) .help-launcher.howto-link > span {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
   }
 }
 

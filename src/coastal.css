@@ -3627,6 +3627,331 @@ body::after {
   -webkit-backdrop-filter: none;
 }
 
+/* ─── Cozy ambience pill + mixer ────────────────────────────────────────── */
+.ambient-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.ambient-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1.5px solid var(--sky-200);
+  border-radius: 999px;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 12px -10px rgba(2, 132, 199, 0.5);
+}
+
+.ambient-pill:hover {
+  border-color: var(--sky-300);
+  background: #ffffff;
+}
+
+.ambient-pill.is-playing {
+  color: var(--mint-deep);
+  background: linear-gradient(135deg, #ecfdf5, #e0f2fe);
+  border-color: #6ee7b7;
+  box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.14), 0 8px 18px -14px rgba(5, 150, 105, 0.6);
+}
+
+.ambient-pill-art {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.ambient-pill-turtle {
+  width: 27px;
+  height: auto;
+  animation: sticker-bob 4.4s ease-in-out infinite;
+}
+
+.ambient-pill-label {
+  font: 800 11px/1 var(--font-body);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.ambient-pill-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0;
+}
+
+.ambient-pill.is-playing .ambient-pill-wave {
+  opacity: 1;
+}
+
+.ambient-pill-wave i {
+  width: 2.5px;
+  border-radius: 99px;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  animation: ambient-wave 1.15s ease-in-out infinite;
+}
+
+.ambient-pill-wave i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.ambient-pill-wave i:nth-child(2) { height: 11px; animation-delay: 0.16s; }
+.ambient-pill-wave i:nth-child(3) { height: 7px; animation-delay: 0.32s; }
+
+@keyframes ambient-wave {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+.ambient-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 70;
+  width: min(312px, calc(100vw - 32px));
+  padding: 17px;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.98);
+  border: 1.5px solid var(--sky-200);
+  border-radius: 22px;
+  box-shadow: 0 24px 55px -22px rgba(2, 132, 199, 0.4);
+  animation: ambient-panel-in 0.18s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes ambient-panel-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.ambient-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ambient-panel-kicker {
+  color: var(--sky-600);
+  font: 800 9px/1.3 var(--font-body);
+  letter-spacing: 1.3px;
+}
+
+.ambient-panel h3 {
+  margin: 4px 0 0;
+  color: var(--navy);
+  font: 700 18px/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.ambient-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: var(--slate-sky);
+  background: var(--sky-50);
+  border: 1px solid var(--sky-200);
+  font: 800 9px/1 var(--font-body);
+}
+
+.ambient-status.is-playing {
+  color: var(--mint-deep);
+  background: var(--mint-soft);
+  border-color: #a7f3d0;
+}
+
+.ambient-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ambient-moods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.ambient-mood {
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 6px;
+  border: 1.5px solid var(--sky-200);
+  border-radius: 13px;
+  background: var(--cream);
+  color: var(--slate-sky);
+  text-align: center;
+}
+
+.ambient-mood span {
+  font: 800 11px/1 var(--font-body);
+}
+
+.ambient-mood small {
+  font: 600 8.5px/1.2 var(--font-body);
+  color: var(--slate-sky);
+}
+
+.ambient-mood:hover {
+  border-color: var(--sky-300);
+  background: #ffffff;
+}
+
+.ambient-mood.is-active {
+  color: var(--mint-deep);
+  background: var(--mint-soft);
+  border-color: #6ee7b7;
+  box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.16);
+}
+
+.ambient-mood.is-active small {
+  color: #3d7a6c;
+}
+
+.ambient-volume {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.ambient-volume > span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--slate-sky);
+  font: 800 10px/1 var(--font-body);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.ambient-volume strong {
+  color: var(--sky-600);
+  font-weight: 800;
+}
+
+.ambient-volume input {
+  width: 100%;
+  height: 24px;
+  accent-color: var(--sky-500);
+  cursor: pointer;
+}
+
+.ambient-hint {
+  margin-top: 11px;
+  color: var(--slate-sky);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.ambient-error {
+  margin-top: 11px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--rose-deep);
+  background: var(--coral-soft);
+  border: 1px solid #fecdd3;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+@media (max-width: 680px) {
+  .ambient-pill {
+    width: 44px;
+    padding: 8px;
+    justify-content: center;
+  }
+
+  .ambient-pill-label,
+  .ambient-pill-wave {
+    display: none;
+  }
+
+  .ambient-pill-art {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ambient-panel {
+    position: fixed;
+    top: calc(84px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100dvh - 92px);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-pill-turtle,
+  .ambient-pill-wave i,
+  .ambient-panel {
+    animation: none !important;
+  }
+}
+
+/* Range polish for the ambience mixer */
+.ambient-volume input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.ambient-volume input::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 99px;
+  border: 1px solid var(--sky-200);
+  background: linear-gradient(90deg, var(--sky-300), var(--mint));
+}
+
+.ambient-volume input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--sky-500);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
+}
+
+.ambient-volume input::-moz-range-track {
+  height: 7px;
+  border-radius: 99px;
+  border: 1px solid var(--sky-200);
+  background: linear-gradient(90deg, var(--sky-300), var(--mint));
+}
+
+.ambient-volume input::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--sky-500);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
+}
+
+.ambient-volume input:focus-visible {
+  outline: 2px solid var(--sky-500);
+  outline-offset: 4px;
+  border-radius: 99px;
+}
+
 /* ─── Mode toolbar + mobile-first lobby order ───────────────────────────── */
 .mode-toolbar {
   width: 100%;
@@ -3802,16 +4127,24 @@ body::after {
   }
 }
 
-/* On tablets and small laptops the utility controls collapse to icons
+/* On tablets and small laptops the three utility controls collapse to icons
    so the room code and connection pill can stay on one comfortable row. */
 @media (max-width: 1100px) {
   .theme-toggle > span:last-child,
-  .sound-toggle > span:last-child {
+  .sound-toggle > span:last-child,
+  .ambient-pill-label,
+  .ambient-pill-wave {
     display: none;
   }
 
   .theme-toggle,
   .sound-toggle {
+    width: 44px;
+    padding: 8px;
+    justify-content: center;
+  }
+
+  .ambient-pill {
     width: 44px;
     padding: 8px;
     justify-content: center;
@@ -3836,157 +4169,55 @@ body::after {
   }
 }
 
-
-/* ─── Fixed cute coastal backdrop ───────────────────────────────────────── */
-.ocean-ambient-gulls {
-  position: absolute;
-  top: 84px;
-  left: 30vw;
-  width: clamp(100px, 10vw, 150px);
-  color: #7dd3fc;
-  opacity: 0.7;
+/* Fixed cozy mix card in the ambience panel */
+.ambient-fixed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 11px;
+  border: 1.5px solid #a7f3d0;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ecfdf5, #e0f2fe);
 }
 
-.ocean-ambient-gulls path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
+.ambient-fixed-art {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--sky-600);
+  background: #ffffff;
+  border: 1px solid var(--sky-200);
 }
 
-.ocean-ambient-horizon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: clamp(150px, 25vh, 280px);
-  opacity: 0.72;
-  pointer-events: none;
+.ambient-fixed-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.horizon-wave-far {
-  fill: #bae6fd;
-  opacity: 0.55;
+.ambient-fixed-copy strong {
+  color: var(--mint-deep);
+  font: 800 12px/1.1 var(--font-body);
 }
 
-.horizon-wave-near {
-  fill: #7dd3fc;
-  opacity: 0.45;
+.ambient-fixed-copy small {
+  color: var(--slate-sky);
+  font: 600 9.5px/1.35 var(--font-body);
 }
 
-.horizon-boat {
-  opacity: 0.9;
-}
-
-.ocean-ambient-moon {
-  display: none;
-  position: absolute;
-  top: 84px;
-  left: 50%;
-  width: clamp(48px, 4.5vw, 62px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 32%, #fffdf5, #f1f5f9 58%, #cbd5e1 100%);
-  box-shadow: 0 0 60px rgba(226, 232, 240, 0.22);
-  opacity: 0.9;
-}
-
-.ocean-ambient-moon::before,
-.ocean-ambient-moon::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.22);
-}
-
-.ocean-ambient-moon::before {
-  width: 18%;
-  height: 18%;
-  left: 26%;
-  top: 24%;
-}
-
-.ocean-ambient-moon::after {
-  width: 12%;
-  height: 12%;
-  right: 24%;
-  bottom: 28%;
-}
-
-.ocean-ambient-stars {
-  display: none;
-  position: absolute;
-  inset: 0;
-}
-
-.ocean-ambient-twinkle {
-  position: absolute;
-  border-radius: 50%;
-  background: #e0f2fe;
-  box-shadow: 0 0 6px #7dd3fc;
-  opacity: 0.7;
-  animation: star-twinkle 4.5s ease-in-out infinite;
-}
-
-@keyframes star-twinkle {
-  0%, 100% { opacity: 0.25; transform: scale(0.65); }
-  50% { opacity: 0.9; transform: scale(1); }
-}
-
-html[data-theme="dark"] .ocean-ambient-sun {
-  display: none;
-}
-
-html[data-theme="dark"] .ocean-ambient-moon {
-  display: block;
-}
-
-html[data-theme="dark"] .ocean-ambient-stars {
-  display: block;
-}
-
-html[data-theme="dark"] .ocean-ambient-gulls {
-  color: #7dd3fc;
-  opacity: 0.35;
-}
-
-html[data-theme="dark"] .ocean-ambient-horizon {
-  opacity: 0.75;
-}
-
-html[data-theme="dark"] .horizon-wave-far {
-  fill: #0b2740;
-  opacity: 0.9;
-}
-
-html[data-theme="dark"] .horizon-wave-near {
-  fill: #0e3a52;
-  opacity: 0.85;
-}
-
-html[data-theme="dark"] .horizon-boat {
-  opacity: 0.75;
-}
-
-@media (max-width: 680px) {
-  .ocean-ambient-gulls {
-    display: none;
-  }
-
-  .ocean-ambient-horizon {
-    height: 170px;
-    opacity: 0.55;
-  }
-
-  html[data-theme="dark"] .ocean-ambient-moon {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ocean-ambient-twinkle {
-    animation: none !important;
-  }
+.ambient-fixed-tag {
+  margin-left: auto;
+  flex: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: var(--sky-600);
+  background: #ffffff;
+  border: 1px solid var(--sky-200);
+  font: 800 8px/1 var(--font-body);
+  letter-spacing: 0.5px;
 }

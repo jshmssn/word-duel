@@ -175,16 +175,56 @@ export function BubbleLoader({ label = "Loading", compact = false }) {
   );
 }
 
+const BACKDROP_STARS = Array.from({ length: 20 }, (_, index) => ({
+  left: (index * 37 + 9) % 94,
+  top: (index * 53 + 7) % 58,
+  size: 1.4 + (index % 3) * 0.9,
+  delay: (index % 8) * 0.42,
+}));
+
 export function OceanAmbient() {
   return (
     <div className="ocean-ambient" aria-hidden="true">
+      <span className="ocean-ambient-sun" />
+      <span className="ocean-ambient-moon" />
+      <div className="ocean-ambient-stars">
+        {BACKDROP_STARS.map((star, index) => (
+          <i
+            key={index}
+            className="ocean-ambient-twinkle"
+            style={{
+              left: `${star.left}%`,
+              top: `${star.top}%`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              animationDelay: `${star.delay}s`,
+            }}
+          />
+        ))}
+      </div>
       <CloudSticker className="ocean-ambient-cloud cloud-a" />
       <CloudSticker className="ocean-ambient-cloud cloud-b" />
       <BubbleSticker className="ocean-ambient-bubbles bubbles-a" />
       <StarfishSticker className="ocean-ambient-star star-a" />
       <ShellSticker className="ocean-ambient-shell shell-a" />
       <OctopusSticker className="ocean-ambient-octopus octopus-a" />
-      <span className="ocean-ambient-sun" />
+      <svg className="ocean-ambient-gulls" viewBox="0 0 240 90" aria-hidden="true" focusable="false">
+        <path d="M8 43c10-12 20-12 30 0M38 43c10-12 20-12 30 0" />
+        <path d="M112 24c7-8 14-8 21 0M133 24c7-8 14-8 21 0" />
+        <path d="M190 58c6-7 12-7 18 0M208 58c6-7 12-7 18 0" />
+      </svg>
+      <svg className="ocean-ambient-horizon" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path className="horizon-wave horizon-wave-far" d="M0 138c170-26 300 24 470 0s310-24 480 0 300 24 490 0v122H0Z" />
+        <path className="horizon-wave horizon-wave-near" d="M0 184c180-26 310 20 480-2s300-24 470 0 300 20 490-4v82H0Z" />
+        <g className="horizon-boat" transform="translate(1256 80)">
+          <path d="M0 34h64l-10 14H10Z" fill="#FFFFFF" stroke="#0C4A6E" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M30 32V-16" stroke="#0C4A6E" strokeWidth="3" strokeLinecap="round" />
+          <path d="M27-13 6 20h21Z" fill="#FEF3C7" stroke="#0C4A6E" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M33-13 58 20H33Z" fill="#FDA4AF" stroke="#0C4A6E" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M30-16 43-21 36-8Z" fill="#0EA5E9" />
+          <path d="M-6 52c12-6 24-6 36 0M32 58c12-5 24-5 36 0" fill="none" stroke="#7DD3FC" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      </svg>
     </div>
   );
 }

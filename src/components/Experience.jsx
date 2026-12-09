@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import ModalOverlay from "./ModalOverlay.jsx";
 import RoomPauseModal from "./RoomPauseModal.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
-import AmbientSoundPill from "./AmbientSoundPill.jsx";
 import useVisualViewport from "../hooks/useVisualViewport.js";
 import { OceanAmbient, OctopusSticker, TappableSticker, TurtleSticker } from "./Stickers.jsx";
 import {
@@ -51,7 +50,6 @@ export function ExperienceShell({ children, screen, code, gameMode, connected, a
               <span className="connection-dot" />{connected ? "LIVE SERVER" : "RECONNECTING"}
             </span>
             <ThemeToggle />
-            <AmbientSoundPill />
             <button
               className={`nav-action sound-toggle ${audioEnabled ? "sound-active" : ""}`}
               onClick={onAudioToggle}

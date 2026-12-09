@@ -1870,3 +1870,28 @@ html[data-theme="dark"] .ambient-volume input::-moz-range-thumb {
   background: #7dd3fc;
   border-color: #0b2538;
 }
+
+html[data-theme="dark"] .ambient-fixed {
+  background: linear-gradient(135deg, #0d332e, #0e2a42);
+  border-color: #2f6b58;
+}
+
+html[data-theme="dark"] .ambient-fixed-art {
+  color: #7dd3fc;
+  background: #0e2a42;
+  border-color: #1e4a66;
+}
+
+html[data-theme="dark"] .ambient-fixed-copy strong {
+  color: #6ee7b7;
+}
+
+html[data-theme="dark"] .ambient-fixed-copy small {
+  color: #9db8cc;
+}
+
+html[data-theme="dark"] .ambient-fixed-tag {
+  color: #7dd3fc;
+  background: #0e2a42;
+  border-color: #1e4a66;
+}

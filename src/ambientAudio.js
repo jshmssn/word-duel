@@ -10,18 +10,7 @@
  * - stop/dispose clear all timers and disconnect nodes.
  */
 
-const MOOD_STORAGE = "gamifyluv:ambience:mood";
 const VOLUME_STORAGE = "gamifyluv:ambience:volume";
-const MOODS = ["ocean", "chimes", "bubbles"];
-
-function readStoredMood() {
-  try {
-    const stored = window.localStorage.getItem(MOOD_STORAGE);
-    return MOODS.includes(stored) ? stored : "ocean";
-  } catch {
-    return "ocean";
-  }
-}
 
 function readStoredVolume() {
   try {
@@ -38,11 +27,9 @@ let context = null;
 let master = null;
 let moodNodes = [];
 let moodTimers = [];
-let currentMood = readStoredMood();
 let currentVolume = readStoredVolume();
 let running = false;
 let disposed = false;
-let switchTimer = null;
 let stopTimer = null;
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
@@ -60,14 +47,12 @@ export function getAmbientState() {
   return {
     supported: isAmbientSupported(),
     running,
-    mood: currentMood,
     volume: currentVolume,
   };
 }
 
 function remember() {
   try {
-    window.localStorage.setItem(MOOD_STORAGE, currentMood);
     window.localStorage.setItem(VOLUME_STORAGE, String(currentVolume));
   } catch {
     /* Storage is optional. */
@@ -96,10 +81,6 @@ function track(node) {
 function clearTimers() {
   moodTimers.forEach((timer) => clearTimeout(timer));
   moodTimers = [];
-  if (switchTimer) {
-    clearTimeout(switchTimer);
-    switchTimer = null;
-  }
 }
 
 function disconnectMoodNodes(fadeSeconds = 0) {
@@ -137,7 +118,7 @@ function noiseBuffer(ctx, seconds = 4) {
   return buffer;
 }
 
-function playChime(ctx, frequency, when, volume = 0.075, duration = 1.8) {
+function playChime(ctx, frequency, when, volume = 0.055, duration = 1.8) {
   try {
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -172,7 +153,7 @@ function buildOcean(ctx) {
   filter.Q.value = 0.7;
 
   const wash = ctx.createGain();
-  wash.gain.value = 0.32;
+  wash.gain.value = 0.26;
 
   const waveLfo = ctx.createOscillator();
   waveLfo.type = "sine";
@@ -186,7 +167,7 @@ function buildOcean(ctx) {
   swellLfo.type = "sine";
   swellLfo.frequency.value = 0.11;
   const swellDepth = ctx.createGain();
-  swellDepth.gain.value = 0.13;
+  swellDepth.gain.value = 0.1;
   swellLfo.connect(swellDepth);
   swellDepth.connect(wash.gain);
 
@@ -240,7 +221,7 @@ function buildBubbles(ctx) {
   bedFilter.frequency.value = 900;
   bedFilter.Q.value = 0.8;
   const bedGain = ctx.createGain();
-  bedGain.gain.value = 0.025;
+  bedGain.gain.value = 0.018;
   bed.connect(bedFilter);
   bedFilter.connect(bedGain);
   bedGain.connect(master);
@@ -258,7 +239,7 @@ function buildBubbles(ctx) {
     oscillator.frequency.setValueAtTime(start, now);
     oscillator.frequency.exponentialRampToValueAtTime(start * 1.9, now + 0.12);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.03, now + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
     panner.pan.value = Math.random() * 1.2 - 0.6;
     oscillator.connect(gain);
@@ -274,23 +255,38 @@ function buildBubbles(ctx) {
   moodTimers.push(setTimeout(schedule, 250));
 }
 
-function buildMood(mood) {
+function buildCozy() {
   const ctx = ensureContext();
   if (!ctx) return false;
-  currentMood = MOODS.includes(mood) ? mood : "ocean";
-  if (currentMood === "chimes") buildChimes(ctx);
-  else if (currentMood === "bubbles") buildBubbles(ctx);
-  else buildOcean(ctx);
+
+  // One fixed, layered mix: the sea, warm chimes and tiny bubbles.
+  buildOcean(ctx);
+  buildChimes(ctx);
+  buildBubbles(ctx);
+
+  // A tiny ascending hello when the mix wakes up.
+  [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+    playChime(ctx, frequency, ctx.currentTime + 0.18 + index * 0.13, 0.045, 1.7);
+  });
+
+  // Every so often, a soft three-note signature returns.
+  const motif = () => {
+    if (!running || !ctx) return;
+    [659.25, 783.99, 1046.5].forEach((frequency, index) => {
+      playChime(ctx, frequency, ctx.currentTime + 0.12 + index * 0.15, 0.03, 1.9);
+    });
+    moodTimers.push(setTimeout(motif, 16000 + Math.random() * 10000));
+  };
+  moodTimers.push(setTimeout(motif, 14000));
   return true;
 }
 
-export async function startAmbient(mood = currentMood, volume = currentVolume) {
+export async function startAmbient(volume = currentVolume) {
   if (disposed) disposed = false;
   const ctx = ensureContext();
   if (!ctx) return { ok: false, reason: "unsupported" };
   try {
     if (ctx.state === "suspended") await ctx.resume();
-    currentMood = MOODS.includes(mood) ? mood : "ocean";
     currentVolume = clamp(volume);
     const wasStopping = Boolean(stopTimer);
     if (stopTimer) {
@@ -303,12 +299,11 @@ export async function startAmbient(mood = currentMood, volume = currentVolume) {
     if (!running) {
       running = true;
       clearTimers();
-      buildMood(currentMood);
+      buildCozy();
     } else {
-      // Restart the active mood cleanly when called again.
       clearTimers();
-      disconnectMoodNodes(0.2);
-      buildMood(currentMood);
+      disconnectMoodNodes(0);
+      buildCozy();
     }
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setTargetAtTime(currentVolume, ctx.currentTime, 0.55);
@@ -318,26 +313,6 @@ export async function startAmbient(mood = currentMood, volume = currentVolume) {
     running = false;
     return { ok: false, reason: "blocked" };
   }
-}
-
-export function setAmbientMood(mood) {
-  if (!MOODS.includes(mood)) return;
-  currentMood = mood;
-  remember();
-  if (!running || !context) return;
-  clearTimers();
-  if (switchTimer) clearTimeout(switchTimer);
-  const ctx = context;
-  master.gain.cancelScheduledValues(ctx.currentTime);
-  master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.18);
-  switchTimer = setTimeout(() => {
-    if (!running || !context) return;
-    disconnectMoodNodes(0);
-    buildMood(currentMood);
-    master.gain.cancelScheduledValues(context.currentTime);
-    master.gain.setTargetAtTime(currentVolume, context.currentTime, 0.45);
-    switchTimer = null;
-  }, 320);
 }
 
 export function setAmbientVolume(volume) {
@@ -356,11 +331,14 @@ export function stopAmbient() {
   }
   running = false;
   clearTimers();
-  if (switchTimer) {
-    clearTimeout(switchTimer);
-    switchTimer = null;
-  }
   const ctx = context;
+  // A soft descending goodbye before the fade.
+  try {
+    playChime(ctx, 659.25, ctx.currentTime + 0.02, 0.03, 0.7);
+    playChime(ctx, 523.25, ctx.currentTime + 0.12, 0.025, 0.8);
+  } catch {
+    /* Audio is optional. */
+  }
   master.gain.cancelScheduledValues(ctx.currentTime);
   master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3);
   if (stopTimer) clearTimeout(stopTimer);
@@ -382,10 +360,6 @@ export function disposeAmbient() {
   master = null;
   moodNodes = [];
   moodTimers = [];
-  if (switchTimer) {
-    clearTimeout(switchTimer);
-    switchTimer = null;
-  }
   if (stopTimer) {
     clearTimeout(stopTimer);
     stopTimer = null;
@@ -406,8 +380,3 @@ export function disposeAmbient() {
   }
 }
 
-export const AMBIENT_MOODS = [
-  { id: "ocean", label: "Ocean", hint: "Slow waves" },
-  { id: "chimes", label: "Chimes", hint: "Warm bells" },
-  { id: "bubbles", label: "Bubbles", hint: "Tiny pops" },
-];

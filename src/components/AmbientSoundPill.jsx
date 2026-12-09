@@ -1,10 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import {
-  AMBIENT_MOODS,
   disposeAmbient,
   getAmbientState,
   isAmbientSupported,
-  setAmbientMood,
   setAmbientVolume,
   startAmbient,
   stopAmbient,
@@ -21,7 +19,6 @@ function WaveIcon() {
 
 export default function AmbientSoundPill() {
   const initial = getAmbientState();
-  const [mood, setMood] = useState(initial.mood);
   const [volume, setVolume] = useState(initial.volume);
   const [enabled, setEnabled] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -66,7 +63,7 @@ export default function AmbientSoundPill() {
     }
     setStarting(true);
     setError("");
-    const result = await startAmbient(mood, volume);
+    const result = await startAmbient(volume);
     setStarting(false);
     if (result.ok) {
       setEnabled(true);
@@ -80,12 +77,6 @@ export default function AmbientSoundPill() {
           : "Audio was blocked. Tap the pill again to start.",
       );
     }
-  };
-
-  const chooseMood = (nextMood) => {
-    setMood(nextMood);
-    setAmbientMood(nextMood);
-    setError("");
   };
 
   const changeVolume = (nextVolume) => {
@@ -126,7 +117,7 @@ export default function AmbientSoundPill() {
           <div className="ambient-panel-head">
             <div>
               <span className="ambient-panel-kicker">COZY SOUND</span>
-              <h3>Little ocean, big calm.</h3>
+              <h3>A little calm.</h3>
             </div>
             <span className={`ambient-status ${enabled ? "is-playing" : ""}`} role="status" aria-live="polite">
               <span className="ambient-status-dot" />
@@ -134,19 +125,15 @@ export default function AmbientSoundPill() {
             </span>
           </div>
 
-          <div className="ambient-moods" role="group" aria-label="Ambience mood">
-            {AMBIENT_MOODS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className={`ambient-mood ${mood === option.id ? "is-active" : ""}`}
-                aria-pressed={mood === option.id}
-                onClick={() => chooseMood(option.id)}
-              >
-                <span>{option.label}</span>
-                <small>{option.hint}</small>
-              </button>
-            ))}
+          <div className="ambient-fixed">
+            <span className="ambient-fixed-art" aria-hidden="true">
+              <WaveIcon />
+            </span>
+            <span className="ambient-fixed-copy">
+              <strong>Cozy tide</strong>
+              <small>Soft waves · warm chimes · tiny bubbles</small>
+            </span>
+            <span className="ambient-fixed-tag">ONE MIX</span>
           </div>
 
           <label className="ambient-volume">
@@ -176,7 +163,7 @@ export default function AmbientSoundPill() {
             </p>
           )}
           <p className="ambient-hint">
-            Starts only when you tap. Pauses cleanly when you tap again.
+            A fixed little mix. Starts only when you tap, and fades out cleanly when you pause.
           </p>
         </section>
       )}

@@ -3627,7 +3627,7 @@ body::after {
   -webkit-backdrop-filter: none;
 }
 
-/* ─── Cozy ambience pill + mixer ────────────────────────────────────────── */
+/* ─── Cute background music pill + mixer ────────────────────────────────── */
 .ambient-wrap {
   position: relative;
   display: inline-flex;
@@ -3653,10 +3653,10 @@ body::after {
 }
 
 .ambient-pill.is-playing {
-  color: var(--mint-deep);
-  background: linear-gradient(135deg, #ecfdf5, #e0f2fe);
-  border-color: #6ee7b7;
-  box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.14), 0 8px 18px -14px rgba(5, 150, 105, 0.6);
+  color: #be185d;
+  background: linear-gradient(135deg, #fdf2f8, #fef3c7 55%, #e0f2fe);
+  border-color: #f9a8d4;
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.14), 0 8px 18px -14px rgba(219, 39, 119, 0.55);
 }
 
 .ambient-pill-art {
@@ -3667,10 +3667,18 @@ body::after {
   flex: none;
 }
 
-.ambient-pill-turtle {
-  width: 27px;
-  height: auto;
-  animation: sticker-bob 4.4s ease-in-out infinite;
+.ambient-pill-art svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ambient-pill.is-playing .ambient-pill-art {
+  animation: ambient-note-bob 1.35s ease-in-out infinite;
+}
+
+@keyframes ambient-note-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-2px) rotate(3deg); }
 }
 
 .ambient-pill-label {
@@ -3777,52 +3785,6 @@ body::after {
   background: currentColor;
 }
 
-.ambient-moods {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.ambient-mood {
-  min-height: 50px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-  padding: 8px 6px;
-  border: 1.5px solid var(--sky-200);
-  border-radius: 13px;
-  background: var(--cream);
-  color: var(--slate-sky);
-  text-align: center;
-}
-
-.ambient-mood span {
-  font: 800 11px/1 var(--font-body);
-}
-
-.ambient-mood small {
-  font: 600 8.5px/1.2 var(--font-body);
-  color: var(--slate-sky);
-}
-
-.ambient-mood:hover {
-  border-color: var(--sky-300);
-  background: #ffffff;
-}
-
-.ambient-mood.is-active {
-  color: var(--mint-deep);
-  background: var(--mint-soft);
-  border-color: #6ee7b7;
-  box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.16);
-}
-
-.ambient-mood.is-active small {
-  color: #3d7a6c;
-}
-
 .ambient-volume {
   display: flex;
   flex-direction: column;
@@ -3898,7 +3860,7 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-pill-turtle,
+  .ambient-pill-art,
   .ambient-pill-wave i,
   .ambient-panel {
     animation: none !important;
@@ -4169,16 +4131,16 @@ body::after {
   }
 }
 
-/* Fixed cozy mix card in the ambience panel */
+/* Fixed cute-music card in the panel */
 .ambient-fixed {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 14px;
   padding: 10px 11px;
-  border: 1.5px solid #a7f3d0;
+  border: 1.5px solid #f9a8d4;
   border-radius: 15px;
-  background: linear-gradient(135deg, #ecfdf5, #e0f2fe);
+  background: linear-gradient(135deg, #fdf2f8, #fef3c7 55%, #e0f2fe);
 }
 
 .ambient-fixed-art {
@@ -4188,9 +4150,9 @@ body::after {
   display: grid;
   place-items: center;
   border-radius: 11px;
-  color: var(--sky-600);
-  background: #ffffff;
-  border: 1px solid var(--sky-200);
+  color: #db2777;
+  background: #fff7fb;
+  border: 1px solid #fbcfe8;
 }
 
 .ambient-fixed-copy {
@@ -4201,7 +4163,7 @@ body::after {
 }
 
 .ambient-fixed-copy strong {
-  color: var(--mint-deep);
+  color: #be185d;
   font: 800 12px/1.1 var(--font-body);
 }
 
@@ -4215,9 +4177,9 @@ body::after {
   flex: none;
   padding: 4px 6px;
   border-radius: 6px;
-  color: var(--sky-600);
-  background: #ffffff;
-  border: 1px solid var(--sky-200);
+  color: #be185d;
+  background: #fff7fb;
+  border: 1px solid #fbcfe8;
   font: 800 8px/1 var(--font-body);
   letter-spacing: 0.5px;
 }

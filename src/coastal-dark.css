@@ -1773,7 +1773,7 @@ html[data-theme="dark"] .btn-fun-yellow:hover {
   color: #ffffff;
 }
 
-/* Cozy ambience, night tide */
+/* Cute background music, night tide */
 html[data-theme="dark"] .ambient-pill {
   color: #cfe4f3;
   background: rgba(13, 42, 63, 0.8);
@@ -1786,10 +1786,10 @@ html[data-theme="dark"] .ambient-pill:hover {
 }
 
 html[data-theme="dark"] .ambient-pill.is-playing {
-  color: #6ee7b7;
-  background: linear-gradient(135deg, #0d332e, #0e2a42);
-  border-color: #2f6b58;
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+  color: #f9a8d4;
+  background: linear-gradient(135deg, #3a1e2e, #2b2333);
+  border-color: #7a3b57;
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.12);
 }
 
 html[data-theme="dark"] .ambient-panel {
@@ -1814,34 +1814,9 @@ html[data-theme="dark"] .ambient-status {
 }
 
 html[data-theme="dark"] .ambient-status.is-playing {
-  color: #6ee7b7;
-  background: #0d332e;
-  border-color: #2f6b58;
-}
-
-html[data-theme="dark"] .ambient-mood {
-  color: #9db8cc;
-  background: #0e2a42;
-  border-color: #1e4a66;
-}
-
-html[data-theme="dark"] .ambient-mood small {
-  color: #7f9db2;
-}
-
-html[data-theme="dark"] .ambient-mood:hover {
-  background: #12344c;
-  border-color: #2f6483;
-}
-
-html[data-theme="dark"] .ambient-mood.is-active {
-  color: #6ee7b7;
-  background: #0d332e;
-  border-color: #2f6b58;
-}
-
-html[data-theme="dark"] .ambient-mood.is-active small {
-  color: #8fc7b5;
+  color: #f9a8d4;
+  background: #3a1e2e;
+  border-color: #7a3b57;
 }
 
 html[data-theme="dark"] .ambient-volume > span,
@@ -1872,18 +1847,18 @@ html[data-theme="dark"] .ambient-volume input::-moz-range-thumb {
 }
 
 html[data-theme="dark"] .ambient-fixed {
-  background: linear-gradient(135deg, #0d332e, #0e2a42);
-  border-color: #2f6b58;
+  background: linear-gradient(135deg, #3a1e2e, #2b2333);
+  border-color: #7a3b57;
 }
 
 html[data-theme="dark"] .ambient-fixed-art {
-  color: #7dd3fc;
-  background: #0e2a42;
-  border-color: #1e4a66;
+  color: #f9a8d4;
+  background: #2a1723;
+  border-color: #7a3b57;
 }
 
 html[data-theme="dark"] .ambient-fixed-copy strong {
-  color: #6ee7b7;
+  color: #f9a8d4;
 }
 
 html[data-theme="dark"] .ambient-fixed-copy small {
@@ -1891,7 +1866,7 @@ html[data-theme="dark"] .ambient-fixed-copy small {
 }
 
 html[data-theme="dark"] .ambient-fixed-tag {
-  color: #7dd3fc;
-  background: #0e2a42;
-  border-color: #1e4a66;
+  color: #f9a8d4;
+  background: #2a1723;
+  border-color: #7a3b57;
 }

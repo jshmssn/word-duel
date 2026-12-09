@@ -7,12 +7,14 @@ import {
   startAmbient,
   stopAmbient,
 } from "../ambientAudio.js";
-import { TurtleSticker } from "./Stickers.jsx";
 
-function WaveIcon() {
+function MusicNoteIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M3 8.2c3-2.8 6-2.8 9 0s6 2.8 9 0M3 13c3-2.8 6-2.8 9 0s6 2.8 9 0M3 17.8c3-2.8 6-2.8 9 0s6 2.8 9 0" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M9 17.2V6.7l9-2.1v10.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="6.6" cy="18" rx="3.1" ry="2.4" fill="currentColor" />
+      <ellipse cx="15.6" cy="16.2" rx="3.1" ry="2.4" fill="currentColor" />
+      <path d="M9 6.7l9-2.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -73,7 +75,7 @@ export default function AmbientSoundPill() {
       setOpen(true);
       setError(
         result.reason === "unsupported"
-          ? "This browser can’t play ambience."
+          ? "This browser can’t play the cute music."
           : "Audio was blocked. Tap the pill again to start.",
       );
     }
@@ -91,17 +93,17 @@ export default function AmbientSoundPill() {
         className={`nav-action ambient-pill ${enabled ? "is-playing" : ""}`}
         type="button"
         onClick={toggle}
-        aria-label={enabled ? "Pause cozy ambience" : "Play cozy ambience"}
+        aria-label={enabled ? "Pause cute background music" : "Play cute background music"}
         aria-pressed={enabled}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        title={enabled ? "Pause cozy ambience" : "Play cozy ambience"}
+        title={enabled ? "Pause cute background music" : "Play cute background music"}
         data-ambient-state={enabled ? "playing" : "paused"}
       >
         <span className="ambient-pill-art" aria-hidden="true">
-          {enabled ? <TurtleSticker className="ambient-pill-turtle" /> : <WaveIcon />}
+          <MusicNoteIcon />
         </span>
-        <span className="ambient-pill-label">{enabled ? "Cozy on" : "Cozy"}</span>
+        <span className="ambient-pill-label">{enabled ? "Tune on" : "Tune"}</span>
         <span className="ambient-pill-wave" aria-hidden="true">
           <i /><i /><i />
         </span>
@@ -112,12 +114,12 @@ export default function AmbientSoundPill() {
           className="ambient-panel"
           id={panelId}
           role="dialog"
-          aria-label="Cozy ambience settings"
+          aria-label="Cute background music settings"
         >
           <div className="ambient-panel-head">
             <div>
-              <span className="ambient-panel-kicker">COZY SOUND</span>
-              <h3>A little calm.</h3>
+              <span className="ambient-panel-kicker">CUTE SOUNDS</span>
+              <h3>A tiny happy loop.</h3>
             </div>
             <span className={`ambient-status ${enabled ? "is-playing" : ""}`} role="status" aria-live="polite">
               <span className="ambient-status-dot" />
@@ -127,11 +129,11 @@ export default function AmbientSoundPill() {
 
           <div className="ambient-fixed">
             <span className="ambient-fixed-art" aria-hidden="true">
-              <WaveIcon />
+              <MusicNoteIcon />
             </span>
             <span className="ambient-fixed-copy">
-              <strong>Cozy tide</strong>
-              <small>Soft waves · warm chimes · tiny bubbles</small>
+              <strong>Cute beat</strong>
+              <small>Music box · soft plucks · happy shaker</small>
             </span>
             <span className="ambient-fixed-tag">ONE MIX</span>
           </div>
@@ -148,7 +150,7 @@ export default function AmbientSoundPill() {
               step="0.01"
               value={volume}
               onChange={(event) => changeVolume(Number(event.target.value))}
-              aria-label="Ambience volume"
+              aria-label="Cute music volume"
             />
           </label>
 
@@ -163,7 +165,7 @@ export default function AmbientSoundPill() {
             </p>
           )}
           <p className="ambient-hint">
-            A fixed little mix. Starts only when you tap, and fades out cleanly when you pause.
+            A fixed little tune. Starts only when you tap, and fades out cleanly when you pause.
           </p>
         </section>
       )}
